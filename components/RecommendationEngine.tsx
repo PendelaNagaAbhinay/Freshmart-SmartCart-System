@@ -100,7 +100,7 @@ const RecommendationEngine: React.FC = () => {
 
       <div className="relative group">
          <img 
-            src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=800" 
+            src="https://images.unsplash.com/photo-1518186239717-2e9b1367ea9b?auto=format&fit=crop&q=80&w=800" 
             alt="AI Visual" 
             className="rounded-3xl shadow-xl w-full object-cover aspect-video group-hover:scale-[1.01] transition-transform duration-500" 
          />

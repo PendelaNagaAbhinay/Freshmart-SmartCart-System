@@ -27,10 +27,21 @@ const Chatbot: React.FC = () => {
     setInput('');
     setIsTyping(true);
 
-    // Call getChatResponse with user message and empty context for initial chatbot state
-    const response = await gemini.getChatResponse(input, "");
-    setMessages(prev => [...prev, { role: 'model', text: response || "I'm sorry, I couldn't process that request." }]);
-    setIsTyping(false);
+    try {
+      // Call getChatResponse with user message and empty context for initial chatbot state
+      const response = await gemini.getChatResponse(input, "");
+      // FIX: Extracted .text and .products from response object to satisfy ChatMessage interface
+      const modelMessage: ChatMessage = { 
+        role: 'model', 
+        text: response.text || "I'm sorry, I couldn't process that request.",
+        products: response.products
+      };
+      setMessages(prev => [...prev, modelMessage]);
+    } catch (error) {
+      setMessages(prev => [...prev, { role: 'model', text: "I'm sorry, I encountered an error." }]);
+    } finally {
+      setIsTyping(false);
+    }
   };
 
   return (
@@ -63,7 +74,7 @@ const Chatbot: React.FC = () => {
           {/* Messages */}
           <div ref={scrollRef} className="flex-1 overflow-y-auto p-4 space-y-4 bg-slate-50">
             {messages.map((msg, i) => (
-              <div key={i} className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}>
+              <div key={i} className={`flex flex-col ${msg.role === 'user' ? 'items-end' : 'items-start'}`}>
                 <div className={`max-w-[85%] p-3 rounded-2xl text-sm shadow-sm ${
                   msg.role === 'user' 
                     ? 'bg-blue-600 text-white rounded-tr-none' 
@@ -71,6 +82,20 @@ const Chatbot: React.FC = () => {
                 }`}>
                   {msg.text}
                 </div>
+                {/* Render product recommendations if any */}
+                {msg.products && msg.products.length > 0 && (
+                  <div className="mt-2 space-y-2 w-full max-w-[85%]">
+                    {msg.products.map(p => (
+                      <div key={p.id} className="bg-white border border-slate-200 p-2 rounded-xl flex items-center space-x-3 shadow-sm">
+                        <img src={p.image} className="w-10 h-10 rounded-lg object-cover" alt={p.name} />
+                        <div className="flex-1 overflow-hidden">
+                          <p className="font-bold text-[10px] uppercase truncate">{p.name}</p>
+                          <p className="text-[10px] text-blue-600 font-bold">₹{p.price} | Aisle {p.aisle}</p>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
               </div>
             ))}
             {isTyping && (

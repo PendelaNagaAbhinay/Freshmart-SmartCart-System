@@ -12,7 +12,7 @@ const Header: React.FC = () => {
              </svg>
           </div>
           <div>
-            <h1 className="text-xl font-bold tracking-tight">Smart Retail GenAI</h1>
+            <h1 className="text-xl font-bold tracking-tight">SmartCart GenAI</h1>
             <p className="text-xs text-blue-100 font-medium opacity-80 uppercase tracking-widest">Intelligence Platform</p>
           </div>
         </div>

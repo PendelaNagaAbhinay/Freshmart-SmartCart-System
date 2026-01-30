@@ -1,5 +1,5 @@
 {
-  "name": "Smart Retail GenAI Intelligence Platform",
+  "name": "SmartCart GenAI Platform",
   "description": "An advanced AI-powered retail dashboard and chatbot providing predictive demand forecasting, personalized product recommendations, and conversational shopping assistance to optimize inventory and increase basket size.",
   "requestFramePermissions": [
     "camera"

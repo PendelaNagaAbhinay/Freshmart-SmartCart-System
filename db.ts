@@ -2,18 +2,18 @@
 import { UserAccount, Order, CartItem, SalesReport } from './types';
 import { PRODUCTS } from './constants';
 
-const USERS_KEY = 'fehmart_users';
-const ORDERS_KEY = 'fehmart_orders';
-const GUEST_DATA_KEY = 'fehmart_guest_cart';
+const USERS_KEY = 'smartcart_users';
+const ORDERS_KEY = 'smartcart_orders';
+const GUEST_DATA_KEY = 'smartcart_guest_cart';
 
 export const db = {
   init: () => {
     if (!localStorage.getItem(USERS_KEY)) {
       const mockUsers: UserAccount[] = Array.from({ length: 100 }).map((_, i) => ({
         name: `Customer ${i + 1}`,
-        email: `customer${i + 1}@fehmart.com`,
+        email: `customer${i + 1}@smartcart.com`,
         mobile: `9800000${i.toString().padStart(3, '0')}`,
-        address: `${i + 10} Galaxy Road, Fehmart Square`,
+        address: `${i + 10} Galaxy Road, SmartCart Square`,
         loyaltyId: `LID-${2000 + i}`,
         loyaltyPoints: Math.floor(Math.random() * 500)
       }));
@@ -23,8 +23,8 @@ export const db = {
     if (!localStorage.getItem(ORDERS_KEY)) {
       const initialOrders: Order[] = [
         {
-          id: 'FEH-INIT-1',
-          userId: 'customer1@fehmart.com',
+          id: 'SC-INIT-1',
+          userId: 'customer1@smartcart.com',
           items: [{ ...PRODUCTS[0], quantity: 2 }, { ...PRODUCTS[1], quantity: 1 }],
           total: 500,
           discount: 0,

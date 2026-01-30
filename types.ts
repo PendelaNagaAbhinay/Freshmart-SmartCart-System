@@ -17,6 +17,7 @@ export type AppStep =
   | 'store_map'
   | 'final_query'
   | 'thank_you'
+  | 'product_locator'
   | 'admin_dashboard';
 
 export interface UserAccount {
@@ -37,6 +38,7 @@ export interface Product {
   rack: string;
   image: string;
   description: string;
+  aiReason?: string;
 }
 
 export interface CartItem extends Product {
@@ -70,6 +72,7 @@ export interface Bundle {
 export interface ChatMessage {
   role: 'user' | 'model';
   text: string;
+  products?: Product[];
 }
 
 export interface SalesReport {
