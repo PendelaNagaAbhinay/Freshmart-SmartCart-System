@@ -5,6 +5,7 @@ import { PRODUCTS } from './constants';
 const USERS_KEY = 'smartcart_users';
 const ORDERS_KEY = 'smartcart_orders';
 const GUEST_DATA_KEY = 'smartcart_guest_cart';
+const ACTIVE_CART_ID_KEY = 'smartcart_active_id';
 
 export const db = {
   init: () => {
@@ -24,6 +25,7 @@ export const db = {
       const initialOrders: Order[] = [
         {
           id: 'SC-INIT-1',
+          cartId: 'SC-OFFLINE-INIT',
           userId: 'customer1@smartcart.com',
           items: [{ ...PRODUCTS[0], quantity: 2 }, { ...PRODUCTS[1], quantity: 1 }],
           total: 500,
@@ -110,5 +112,9 @@ export const db = {
 
   getGuestData: (): CartItem[] => JSON.parse(localStorage.getItem(GUEST_DATA_KEY) || '[]'),
   saveGuestData: (cart: CartItem[]) => localStorage.setItem(GUEST_DATA_KEY, JSON.stringify(cart)),
-  clearGuestData: () => localStorage.removeItem(GUEST_DATA_KEY)
+  clearGuestData: () => localStorage.removeItem(GUEST_DATA_KEY),
+
+  getCartId: (): string | null => localStorage.getItem(ACTIVE_CART_ID_KEY),
+  saveCartId: (id: string) => localStorage.setItem(ACTIVE_CART_ID_KEY, id),
+  clearCartId: () => localStorage.removeItem(ACTIVE_CART_ID_KEY)
 };

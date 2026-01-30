@@ -8,6 +8,7 @@ export type AppStep =
   | 'admin_login'
   | 'registration'
   | 'otp_verify'
+  | 'cart_activation' // New step: Mandatory Cart ID generation
   | 'mode_select'
   | 'bundle_list'
   | 'bundle_detail'
@@ -47,6 +48,7 @@ export interface CartItem extends Product {
 
 export interface Order {
   id: string;
+  cartId: string; // Track the session cart ID
   userId: string;
   items: CartItem[];
   total: number;
